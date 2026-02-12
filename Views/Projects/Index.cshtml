@@ -1,0 +1,31 @@
+@model List<SimpleStone.Models.Project>
+
+<title>List Of Projects</title>
+<a href="/Projects/Create">Add New Project</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Unique Code</th>
+            <th>Start Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var project in Model)
+        {
+            <tr>
+                <td>@project.Name</td>
+                <td>@project.UniqueCode</td>
+                <td>@project.StartDate</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@project.Id">Edit</a> 
+                    |
+                    <form asp-action="Delete" asp-route-id="@project.Id" method="post" style="display:inline;">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

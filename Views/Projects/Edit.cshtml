@@ -1,0 +1,25 @@
+@model SimpleStone.Models.Project;
+
+<title>Edit Project</title>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id">
+    <div class="form-group">
+        <label>Name:</label>
+        <input asp-for="Name" type="text" class="form-control">
+        <span asp-validation-for="Name" class="text-danger" style="color: red;"></span>
+    </div>
+
+    <div class="form-group">
+        <label class="">Unique Code:</label>
+        <input asp-for="UniqueCode" type="text" class="form-control"/>
+        <span asp-validation-for="UniqueCode" class="text-danger" style="color: red;"></span>
+    </div>
+
+    <div class="form-group">
+        <label class="">Start Date:</label>
+        <input asp-for="StartDate" type="date"  name="StartDate" class="form-control"/>
+        <span asp-validation-for="StartDate" class="text-danger" style="color: red;"></span>
+    </div>   
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+</form>

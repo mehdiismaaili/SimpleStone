@@ -1,0 +1,29 @@
+@model SimpleStone.Models.Project;
+
+<title>Add New Project</title>
+
+<form asp-action="Logout" asp-controller="Account" method="get" style="display:inline;">
+    <button type="submit">Logout</button>
+</form>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Name:</label> 
+        <input asp-for="Name" class="form-control" type="text"/> 
+        <span asp-validation-for="Name" class="text-danger" style="color: red;"></span>
+    </div>
+
+    <div class="form-group">
+        <label>UniqueCode:</label>
+        <input asp-for="UniqueCode" class="form-control" type="text"/>
+        <span asp-validation-for="UniqueCode" class="text-danger" style="color: red(55, 4, 4);"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Start Date:</label>
+        <input asp-for="StartDate" class="form-control" type="date"/>
+        <span asp-validation-for="StartDate" class="text-danger" style="color: red;"></span>
+    </div>
+
+    <button type="submit"  class="btn btn-primary">Save Project</button>
+</form>
